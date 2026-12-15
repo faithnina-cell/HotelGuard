@@ -1,0 +1,146 @@
+ HOTELGUARD – DATA DICTIONARY
+
+ 1. Introduction
+
+The data dictionary describes the tables and columns in the HotelGuard database. It identifies each column's meaning, primary key (PK), foreign key (FK), and whether the value is required or unique.
+
+ 2. Table Definitions
+
+ 2.1 HOTEL
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| hotel_id | Unique identifier for each hotel | PK | Yes | Yes |
+| hotel_name | Name or type of hotel | | Yes | Yes |
+
+ 2.2 COUNTRY
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| country_id | Unique country identifier | PK | Yes | Yes |
+| country_code | Three-letter country code | | Yes | Yes |
+
+2.3 MEAL
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| meal_id | Unique meal identifier | PK | Yes | Yes |
+| meal_type | Meal plan associated with a booking | | Yes | Yes |
+
+ 2.4 MARKET_SEGMENT
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| segment_id | Unique market segment identifier | PK | Yes | Yes |
+| segment_name | Name of the market segment | | Yes | Yes |
+
+ 2.5 DISTRIBUTION_CHANNEL
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| channel_id | Unique distribution channel identifier | PK | Yes | Yes |
+| channel_name | Name of the booking distribution channel | | Yes | Yes |
+
+2.6 ROOM_TYPE
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| room_type_id | Unique room type identifier | PK | Yes | Yes |
+| room_type_code | Room type code | | Yes | Yes |
+
+ 2.7 RESERVATION_STATUS
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| status_id | Unique reservation status identifier | PK | Yes | Yes |
+| status_name | Reservation status, such as Check-Out or Canceled | | Yes | Yes |
+
+2.8 AGENT
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| agent_id | Unique agent identifier | PK | Yes | Yes |
+| agent_reference | Agent reference number from the dataset | | Yes | Yes |
+
+ 2.9 COMPANY
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| company_id | Unique company identifier | PK | Yes | Yes |
+| company_reference | Company reference number from the dataset | | Yes | Yes |
+
+ 2.10 DEPOSIT_TYPE
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| deposit_type_id | Unique deposit type identifier | PK | Yes | Yes |
+| deposit_type_name | Deposit policy associated with a booking | | Yes | Yes |
+
+2.11 CUSTOMER_TYPE
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| customer_type_id | Unique customer type identifier | PK | Yes | Yes |
+| customer_type_name | Type of customer associated with a booking | | Yes | Yes |
+
+ 2.12 BOOKING
+
+| Column | Description | Key | Required | Unique |
+|---|---|---|---|---|
+| booking_id | Unique identifier created for each booking | PK | Yes | Yes |
+| hotel_id | Identifies the hotel | FK | Yes | No |
+| country_id | Identifies the guest's country | FK | No | No |
+| meal_id | Identifies the meal plan | FK | Yes | No |
+| segment_id | Identifies the market segment | FK | Yes | No |
+| channel_id | Identifies the distribution channel | FK | Yes | No |
+| reserved_room_type_id | Identifies the initially reserved room type | FK | Yes | No |
+| assigned_room_type_id | Identifies the room type assigned | FK | Yes | No |
+| status_id | Identifies the reservation status | FK | Yes | No |
+| agent_id | Identifies the booking agent | FK | No | No |
+| company_id | Identifies the company | FK | No | No |
+| deposit_type_id | Identifies the deposit type | FK | Yes | No |
+| customer_type_id | Identifies the customer type | FK | Yes | No |
+| is_canceled | Indicates whether the booking was canceled | | Yes | No |
+| lead_time | Number of days between booking and arrival | | Yes | No |
+| arrival_date | Combined year, month and day of arrival | | Yes | No |
+| arrival_week_number | Week number of the arrival | | Yes | No |
+| weekend_nights | Number of weekend nights booked | | Yes | No |
+| week_nights | Number of weekday nights booked | | Yes | No |
+| adults | Number of adults | | Yes | No |
+| children | Number of children | | No | No |
+| babies | Number of babies | | Yes | No |
+| is_repeated_guest | Indicates whether the guest is a returning guest | | Yes | No |
+| previous_cancellations | Number of previous canceled bookings | | Yes | No |
+| previous_bookings_not_canceled | Number of previous bookings not canceled | | Yes | No |
+| booking_changes | Number of changes made to the booking | | Yes | No |
+| days_in_waiting_list | Number of days the booking was on the waiting list | | Yes | No |
+| adr | Average daily rate of the booking | | Yes | No |
+| required_car_parking_spaces | Number of required parking spaces | | Yes | No |
+| total_of_special_requests | Total number of special requests | | Yes | No |
+| reservation_status_date | Date when the reservation status was recorded | | Yes | No |
+
+3. Relationships Between Tables
+
+1. HOTEL has a one-to-many relationship with BOOKING.
+2. COUNTRY has a one-to-many relationship with BOOKING.
+3. MEAL has a one-to-many relationship with BOOKING.
+4. MARKET_SEGMENT has a one-to-many relationship with BOOKING.
+5. DISTRIBUTION_CHANNEL has a one-to-many relationship with BOOKING.
+6. ROOM_TYPE has two one-to-many relationships with BOOKING: reserved room type and assigned room type.
+7. RESERVATION_STATUS has a one-to-many relationship with BOOKING.
+8. AGENT has a one-to-many relationship with BOOKING.
+9. COMPANY has a one-to-many relationship with BOOKING.
+10. DEPOSIT_TYPE has a one-to-many relationship with BOOKING.
+11. CUSTOMER_TYPE has a one-to-many relationship with BOOKING.
+
+A single booking references one value from each applicable reference table, while a reference value can be associated with many bookings. Country, agent and company references may be absent in the source data.
+
+ 4. Design Notes
+
+- Every table has a primary key.
+- Foreign keys connect BOOKING to the reference tables.
+- The booking_id is a newly generated identifier because the original dataset does not provide a booking ID.
+- The arrival year, month and day are combined into one arrival_date field.
+- reservation_status_date is converted from text into a date during database implementation.
+- Missing source values are preserved as nullable where appropriate.
+- Oracle data types and column sizes will be specified during physical database design.

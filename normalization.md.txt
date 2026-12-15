@@ -1,0 +1,273 @@
+ IDENTIFICATION OF ENTITIES
+
+Based on the Hotel Booking Demand dataset, the following entities have been identified:
+
+### 1. HOTEL
+Stores hotel categories, such as Resort Hotel and City Hotel.
+
+### 2. BOOKING
+Stores reservation information, including booking dates, guest counts, lead time, cancellation status and revenue information.
+
+### 3. COUNTRY
+Stores country codes associated with bookings.
+
+### 4. ROOM_TYPE
+Stores room type codes for reserved and assigned rooms.
+
+### 5. MEAL
+Stores meal plan categories selected for bookings.
+
+### 6. MARKET_SEGMENT
+Stores the market segment through which a booking was made.
+
+### 7. DISTRIBUTION_CHANNEL
+Stores the distribution channel used to make a booking.
+
+### 8. AGENT
+Stores travel agent reference numbers associated with bookings.
+
+### 9. COMPANY
+Stores company reference numbers associated with bookings.
+
+### 10. RESERVATION_STATUS
+Stores reservation outcomes, such as Check-Out, Canceled and No-Show.
+
+### 11. DEPOSIT_TYPE
+Stores the deposit categories associated with bookings.
+
+### 12. CUSTOMER_TYPE
+Stores customer categories associated with bookings.
+
+### Entity Relationships
+
+BOOKING is the central entity connected to HOTEL, COUNTRY, ROOM_TYPE, MEAL, MARKET_SEGMENT, DISTRIBUTION_CHANNEL, AGENT, COMPANY, RESERVATION_STATUS, DEPOSIT_TYPE and CUSTOMER_TYPE.
+
+These entities will be organised through normalization to reduce data duplication and improve data consistency.
+
+### 3. THIRD NORMAL FORM (3NF)
+
+To achieve Third Normal Form, descriptive information is separated into independent tables. Each table has its own primary key, and the BOOKING table uses foreign keys to connect related information.
+
+The proposed 3NF database contains the following twelve tables:
+
+### 1. HOTEL
+- Hotel_ID (Primary Key)
+- Hotel_Name (Unique)
+
+### 2. COUNTRY
+- Country_ID (Primary Key)
+- Country_Code (Unique)
+
+### 3. MEAL
+- Meal_ID (Primary Key)
+- Meal_Type (Unique)
+
+### 4. MARKET_SEGMENT
+- Segment_ID (Primary Key)
+- Segment_Name (Unique)
+
+### 5. DISTRIBUTION_CHANNEL
+- Channel_ID (Primary Key)
+- Channel_Name (Unique)
+
+### 6. ROOM_TYPE
+- Room_Type_ID (Primary Key)
+- Room_Type_Code (Unique)
+
+### 7. RESERVATION_STATUS
+- Status_ID (Primary Key)
+- Status_Name (Unique)
+
+### 8. AGENT
+- Agent_ID (Primary Key)
+- Agent_Reference (Unique)
+
+### 9. COMPANY
+- Company_ID (Primary Key)
+- Company_Reference (Unique)
+
+### 10. DEPOSIT_TYPE
+- Deposit_Type_ID (Primary Key)
+- Deposit_Type_Name (Unique)
+
+### 11. CUSTOMER_TYPE
+- Customer_Type_ID (Primary Key)
+- Customer_Type_Name (Unique)
+
+### 12. BOOKING
+- Booking_ID (Primary Key)
+- Hotel_ID (Foreign Key)
+- Country_ID (Foreign Key)
+- Meal_ID (Foreign Key)
+- Segment_ID (Foreign Key)
+- Channel_ID (Foreign Key)
+- Reserved_Room_Type_ID (Foreign Key)
+- Assigned_Room_Type_ID (Foreign Key)
+- Status_ID (Foreign Key)
+- Agent_ID (Nullable Foreign Key)
+- Company_ID (Nullable Foreign Key)
+- Deposit_Type_ID (Foreign Key)
+- Customer_Type_ID (Foreign Key)
+- Is_Canceled
+- Lead_Time
+- Arrival_Date
+- Arrival_Week_Number
+- Weekend_Nights
+- Week_Nights
+- Adults
+- Children (Nullable)
+- Babies
+- Is_Repeated_Guest
+- Previous_Cancellations
+- Previous_Bookings_Not_Canceled
+- Booking_Changes
+- Days_In_Waiting_List
+- ADR
+- Required_Car_Parking_Spaces
+- Total_Of_Special_Requests
+- Reservation_Status_Date
+
+### Sample Records in the 3NF Tables
+
+The following examples show how values from the original dataset are represented in the normalized tables. The new IDs are assigned identifiers for the proposed database design; they are not original CSV values.
+
+**HOTEL**
+
+| Hotel_ID | Hotel_Name |
+|---|---|
+| 1 | Resort Hotel |
+| 2 | City Hotel |
+
+**COUNTRY**
+
+| Country_ID | Country_Code |
+|---|---|
+| 1 | PRT |
+| 2 | GBR |
+| 3 | USA |
+| 4 | ESP |
+| 5 | IRL |
+
+**MEAL**
+
+| Meal_ID | Meal_Type |
+|---|---|
+| 1 | BB |
+| 2 | FB |
+| 3 | HB |
+| 4 | SC |
+| 5 | Undefined |
+
+**MARKET_SEGMENT**
+
+| Segment_ID | Segment_Name |
+|---|---|
+| 1 | Direct |
+| 2 | Corporate |
+| 3 | Online TA |
+| 4 | Offline TA/TO |
+| 5 | Complementary |
+
+**DISTRIBUTION_CHANNEL**
+
+| Channel_ID | Channel_Name |
+|---|---|
+| 1 | Direct |
+| 2 | Corporate |
+| 3 | TA/TO |
+| 4 | Undefined |
+| 5 | GDS |
+
+**ROOM_TYPE**
+
+| Room_Type_ID | Room_Type_Code |
+|---|---|
+| 1 | C |
+| 2 | A |
+| 3 | D |
+| 4 | E |
+| 5 | G |
+
+**RESERVATION_STATUS**
+
+| Status_ID | Status_Name |
+|---|---|
+| 1 | Check-Out |
+| 2 | Canceled |
+| 3 | No-Show |
+
+**DEPOSIT_TYPE**
+
+| Deposit_Type_ID | Deposit_Type_Name |
+|---|---|
+| 1 | No Deposit |
+| 2 | Refundable |
+| 3 | Non Refund |
+
+**CUSTOMER_TYPE**
+
+| Customer_Type_ID | Customer_Type_Name |
+|---|---|
+| 1 | Transient |
+| 2 | Contract |
+| 3 | Transient-Party |
+| 4 | Group |
+
+**AGENT**
+
+| Agent_ID | Agent_Reference |
+|---|---:|
+| 1 | 304 |
+| 2 | 240 |
+| 3 | 303 |
+
+**COMPANY**
+
+| Company_ID | Company_Reference |
+|---|---:|
+| 1 | 110 |
+| 2 | 113 |
+| 3 | 270 |
+
+**BOOKING – Sample of 5 Records**
+
+The following five booking records are based on the first five records in the original dataset. The foreign key identifiers represent the corresponding values in the reference tables.
+
+| Booking_ID | Hotel_ID | Country_ID | Meal_ID | Segment_ID | Channel_ID | Reserved_Room_Type_ID | Assigned_Room_Type_ID | Status_ID | Lead_Time | ADR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 342 | 0.00 |
+| 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 737 | 0.00 |
+| 3 | 1 | 2 | 1 | 1 | 1 | 2 | 1 | 1 | 7 | 75.00 |
+| 4 | 1 | 2 | 1 | 2 | 2 | 2 | 2 | 1 | 13 | 75.00 |
+| 5 | 1 | 2 | 1 | 3 | 3 | 2 | 2 | 1 | 14 | 98.00 |
+
+### Functional Dependencies and Changes
+
+**1. HOTEL:** Hotel_ID determines Hotel_Name. Hotel names are stored once in the HOTEL table instead of being repeated for every booking.
+
+**2. COUNTRY:** Country_ID determines Country_Code. Country codes are stored separately to reduce repeated country values.
+
+**3. MEAL:** Meal_ID determines Meal_Type. Meal descriptions are separated from booking records.
+
+**4. MARKET_SEGMENT:** Segment_ID determines Segment_Name. Market segment descriptions are stored independently.
+
+**5. DISTRIBUTION_CHANNEL:** Channel_ID determines Channel_Name. Channel descriptions are separated from booking records.
+
+**6. ROOM_TYPE:** Room_Type_ID determines Room_Type_Code. Room type descriptions are stored once and referenced by bookings.
+
+**7. RESERVATION_STATUS:** Status_ID determines Status_Name. Reservation outcomes are stored independently.
+
+**8. AGENT and COMPANY:** Their identifiers determine their reference numbers. These values are stored separately, while optional missing references are represented by NULL foreign keys in BOOKING.
+
+**9. DEPOSIT_TYPE and CUSTOMER_TYPE:** Their identifiers determine their respective descriptive categories, avoiding repeated category descriptions.
+
+**10. BOOKING:** Booking_ID determines the booking's remaining attributes and its foreign keys.
+
+### Dependency Removed
+
+Transitive dependencies are reduced by moving descriptive attributes into their respective reference tables. Each non-key attribute depends on its table's primary key, the whole key, and nothing but the key.
+
+### Result
+
+The proposed 3NF design separates descriptive information from booking records, reduces unnecessary duplication and improves data consistency. All 32 original CSV fields are represented in the proposed database design, with the three arrival date fields combined into Arrival_Date.
+

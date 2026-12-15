@@ -1,0 +1,56 @@
+# Dataset Card – HotelGuard
+
+**Dataset name:** Hotel Booking Demand Dataset
+
+**Source:** Kaggle – Hotel Booking Demand Dataset
+
+**Source link:** https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand
+
+**Licence:** To be verified from the original dataset source.
+
+**Format:** CSV
+
+**File name:** hotel_bookings.csv
+
+**Number of records:** 119,390 (verify against the downloaded file).
+
+**Date collected:** 15 December 2026
+
+**What one record represents:** One hotel booking.
+
+**Description:** The dataset contains hotel booking information, including reservation dates, guest counts, room details, booking channels, prices and cancellation status.
+
+**Anonymisation:** Check the downloaded file for personal information before submission.
+
+**Data quality results:** To be completed in Task 2. The original file has not been modified.
+
+## Data Quality Assessment
+
+**Total records:** 119,390
+
+**Total columns:** 32
+
+**Missing values:**
+- Company: 112,593
+- Agent: 16,340
+- Country: 488
+- Children: 4
+
+**Duplicate records:** 31,994 exact duplicate rows.
+
+**Data type issues:**
+- Reservation_status_date is stored as text and requires conversion to DATE.
+- Children, agent and company are stored as decimal-number columns.
+- ADR is already stored as a numeric value.
+
+**Category checks:**
+- Hotel: 2 categories.
+- Arrival month: 12 categories.
+- Meal: 5 categories.
+- Market segment: 8 categories.
+- Distribution channel: 5 categories.
+- No leading or trailing spaces were found in text columns.
+
+**Personal information:** No guest names, phone numbers or personal identification numbers appear among the dataset's 32 columns.
+
+**Conclusion:** The dataset contains missing values, duplicate records and fields requiring type conversion. No cleaning or deletion has been performed. The original raw dataset remains unchanged.
