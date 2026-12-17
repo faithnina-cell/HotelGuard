@@ -1,0 +1,21 @@
+# INNOVATION OF HOTEL GUARD
+
+Hotel Guard introduces a centralized hotel booking management system developed using Oracle Database 21c and PL/SQL.
+
+The innovation is to simplify hotel reservation management by bringing booking information into one organized database.
+
+The system provides the following features:
+
+1. **Centralized Booking Management:** Stores hotel reservations in one organized database.
+2. **Booking Tracking:** Helps hotels monitor reservation statuses, including check-out, canceled and no-show bookings.
+3. **Automated Operations:** Uses PL/SQL procedures to register bookings, cancel reservations and update booking statuses.
+4. **Data Accuracy:** Uses primary keys, foreign keys and database constraints to maintain reliable information.
+5. **Improved Management:** Makes it easier to retrieve and manage hotel booking information.
+
+### Expected Impact
+
+Hotel Guard aims to reduce booking management errors, improve information organization and make hotel reservation management more efficient.
+
+### Future Innovation
+
+The system can be improved by introducing a user-friendly web interface, real-time booking notifications, room availability monitoring and booking analytics dashboards.
